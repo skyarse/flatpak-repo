@@ -39,8 +39,17 @@ jobs:
       security-events: write
     with:
       releases: ${{ needs.plan.outputs.releases }}
+  security:
+    needs: plan
+    if: github.event_name != 'schedule' || needs.plan.outputs.changed == 'true'
+    permissions:
+      contents: read
+      security-events: write
+    uses: skyarse/ci-workflows/.github/workflows/trivy.yml@8556163f9c60ba7bc1d95d52669c7b866724cf89
+    with:
+      upload-sarif: ${{ github.event_name != 'pull_request' }}
   package:
-    needs: [plan, checks]
+    needs: [plan, checks, security]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
