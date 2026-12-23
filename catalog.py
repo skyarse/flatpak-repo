@@ -45,7 +45,11 @@ def ref(app):
 
 
 def download(url, limit, digest=None):
-    request = urllib.request.Request(url, headers={"User-Agent": "Skyarse-Apps-Publisher"})
+    headers = {"User-Agent": "Skyarse-Apps-Publisher"}
+    token = os.environ.get("GH_TOKEN", "")
+    if token and url.startswith("https://api.github.com/"):
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(request, timeout=90) as response:
         require(response.url.startswith("https://"), "Insecure redirect")
         data = response.read(limit + 1)
