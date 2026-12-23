@@ -6,5 +6,12 @@ updates:
     schedule:
       interval: weekly
       day: friday
-      time: '09:00'
+      time: "09:00"
       timezone: UTC
+    groups:
+      actions:
+        update-types:
+          - minor
+          - patch
+        patterns:
+          - "*"
