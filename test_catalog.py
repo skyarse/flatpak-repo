@@ -58,3 +58,18 @@ class Releases(unittest.TestCase):
     def test_missing_app_is_not_published(self):
         with self.assertRaises(ValueError):
             catalog.prepare({})
+
+    def test_planlet_stable_asset(self):
+        prefix = "https://github.com/skyarse/Planlet/releases/download/v5.3.2/"
+        bundle_sha = "c" * 64
+        release = {
+            "tag_name": "v5.3.2", "prerelease": False, "draft": False,
+            "assets": [
+                {"name": "Planlet-5.3.2-x86_64.flatpak", "digest": "sha256:" + bundle_sha,
+                 "browser_download_url": prefix + "Planlet-5.3.2-x86_64.flatpak"},
+                {"name": "SHA256SUMS", "digest": "sha256:" + "d" * 64,
+                 "browser_download_url": prefix + "SHA256SUMS"},
+            ],
+        }
+        resolved = catalog.resolve("io.github.skyarse.Planlet", release)
+        self.assertEqual(resolved, {"tag": "v5.3.2", "bundle": bundle_sha, "checksums": "d" * 64})

@@ -3,5 +3,10 @@
     "project": "Archive-Scout",
     "name": "Archive Scout",
     "asset": "Archive-Scout-{version}-x86_64.flatpak"
+  },
+  "io.github.skyarse.Planlet": {
+    "project": "Planlet",
+    "name": "Planlet",
+    "asset": "Planlet-{version}-x86_64.flatpak"
   }
 }
