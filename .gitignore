@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+/work/
+/site/
+.env
+*.key
+*.gpg
+*.rev
+*private*.asc
+passphrase*

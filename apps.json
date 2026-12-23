@@ -1,0 +1,7 @@
+{
+  "io.github.skyarse.ArchiveSearch": {
+    "project": "Archive-Scout",
+    "name": "Archive Scout",
+    "asset": "Archive-Scout-{version}-x86_64.flatpak"
+  }
+}

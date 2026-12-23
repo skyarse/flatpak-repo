@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyarse Apps · Flatpak</title>
+<link rel="icon" href="icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(20px,5vw,56px);max-width:880px;background:#f5f6f1;color:#182f2e;font:16px/1.55 system-ui,sans-serif}
+header,article,footer{display:flex;align-items:center;gap:16px}
+header{font-weight:750;font-size:19px}
+a{color:#006961;text-underline-offset:4px}
+header a{margin-left:auto;font-size:15px;font-weight:500}
+h1{font-size:clamp(32px,6vw,54px);max-width:700px;line-height:1.12;letter-spacing:-.04em;margin:60px 0 20px}
+p{max-width:610px;color:#425657}
+.btn{display:inline-block;background:#08665d;color:#fff;padding:12px 19px;border-radius:10px;font-weight:650;text-decoration:none}
+.btn:hover{background:#104b45}
+h2{font-size:19px;margin:48px 0 14px}
+article{padding:22px;border:1px solid #d6dfd9;border-radius:16px;background:white;margin-bottom:12px}
+article img{width:64px;height:64px}
+article p{margin:4px 0;font-size:15px}
+article a{font-weight:650}
+small,footer,details{color:#536a66;font-size:14px}
+details{margin-top:16px}
+summary{cursor:pointer}
+code{display:block;overflow-wrap:anywhere;padding:14px;background:#e6ebe7;border-radius:8px;margin:12px 0}
+footer{padding-top:30px;flex-wrap:wrap}
+@media(max-width:500px){article{align-items:flex-start;padding:15px}article img{width:46px;height:46px}}
+</style>
+<header><img alt="" width="40" height="40" src="icon.svg">Skyarse Apps<a href="https://github.com/skyarse/flatpak-repo">GitHub ↗</a></header>
+<main>
+<h1>Приложения для Linux<br>с обновлениями в Discover</h1>
+<p>Скачайте файл источника Flatpak и откройте его в Discover. Подтвердите добавление Skyarse Apps, затем найдите приложение по названию.</p>
+<a class="btn" href="Skyarse.flatpakrepo" download>Подключить Skyarse Apps ↓</a>
+<details><summary>Подключить через терминал</summary>
+<code>flatpak remote-add --user --if-not-exists skyarse https://skyarse.github.io/flatpak-repo/Skyarse.flatpakrepo</code>
+Для установки приложений понадобятся среды выполнения из Flathub.
+</details>
+<h2>Стабильные версии · x86_64</h2>
+<!-- apps -->
+</main>
+<footer><a href="signing-key.asc">Открытый ключ GPG</a><a href="versions.json">Версии и SHA-256</a></footer>
+</html>

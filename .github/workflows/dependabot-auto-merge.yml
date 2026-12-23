@@ -1,0 +1,43 @@
+name: Dependabot auto-merge
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, labeled]
+permissions:
+  contents: read
+jobs:
+  enable:
+    if: github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+      contents: write
+    steps:
+      - name: Enable only for non-major action updates with required checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" > "$RUNNER_TEMP/files.json"
+          python3 - <<'PY'
+          import json, os, re
+          files = json.load(open(os.environ['RUNNER_TEMP'] + '/files.json'))
+          if not files or len(files) >= 30:
+              raise SystemExit('Review required')
+          for item in files:
+              if not item["filename"].startswith(".github/workflows/") or not item.get("patch"):
+                  raise SystemExit('Review required')
+              versions = {"+": [], "-": []}
+              for line in item["patch"].splitlines():
+                  if line[:1] not in versions:
+                      continue
+                  match = re.fullmatch(r"[+-]\s*(?:- )?uses: ([\w./-]+)@[a-f0-9]{40} # v(\d+)(?:\.\d+){0,2}", line)
+                  if not match:
+                      raise SystemExit('Review required')
+                  versions[line[0]].append(match.groups())
+              if not versions["+"] or versions["+"] != versions["-"]:
+                  raise SystemExit('Review required')
+          PY
+          gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq '.protection.required_status_checks.contexts // []' | jq -e 'index("checks / scan") != null' || exit 0
+          gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --auto --squash --match-head-commit "$HEAD_SHA"

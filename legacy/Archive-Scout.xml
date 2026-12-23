@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.skyarse.ArchiveSearch</id>
+  <name>Archive Scout</name>
+  <summary>Find files inside ZIP archives across multiple drives</summary>
+  <summary xml:lang="ru">Поиск файлов внутри ZIP на нескольких дисках</summary>
+  <project_license>GPL-3.0-only</project_license>
+  <description><p>Search ZIP archives on local drives and mounted network shares by file name or path. Locate the archive in Dolphin or extract a selected file.</p></description>
+  <description xml:lang="ru"><p>Ищите файлы по имени или пути внутри ZIP на локальных дисках и в подключённых сетевых папках. Откройте расположение архива в Dolphin или извлеките выбранный файл.</p></description>
+  <developer_name>skyarse</developer_name>
+  <launchable type="desktop-id">io.github.skyarse.ArchiveSearch.desktop</launchable>
+  <icon type="cached" width="64" height="64">io.github.skyarse.ArchiveSearch.png</icon>
+  <icon type="cached" width="128" height="128">io.github.skyarse.ArchiveSearch.png</icon>
+  <url type="homepage">https://github.com/skyarse/Archive-Scout</url>
+  <categories><category>Utility</category><category>FileTools</category></categories>
+  <releases><release type="stable" version="0.1.0" date="2026-11-23"/></releases>
+  <content_rating type="oars-1.1"/>
+  <bundle type="flatpak" runtime="org.gnome.Platform/x86_64/50" sdk="org.gnome.Platform/x86_64/50">app/io.github.skyarse.ArchiveSearch/x86_64/stable</bundle>
+</component>

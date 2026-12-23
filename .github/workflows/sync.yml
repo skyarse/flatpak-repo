@@ -1,0 +1,35 @@
+name: Sync main to dev
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: sync-dev
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Merge or propose a manual sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git show-ref --verify --quiet refs/remotes/origin/dev; then
+            git push origin HEAD:dev
+            exit 0
+          fi
+          git switch dev
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git merge --no-edit "$GITHUB_SHA"; then
+            git push origin HEAD:dev
+          else
+            git merge --abort
+            if ! gh pr list --base dev --head main --json number --jq '.[0].number' | grep -q '[0-9]'; then
+              gh pr create --base dev --head main --title 'Sync main to dev' --body 'Resolve the merge conflicts before syncing.'
+            fi
+          fi
