@@ -13,5 +13,10 @@
     "project": "Planlet",
     "name": "Planlet",
     "asset": "Planlet-{version}-x86_64.flatpak"
+  },
+  "net.skyarse.DownloadsTriage": {
+    "project": "Disassembly-downloads",
+    "name": "Sortbox",
+    "asset": "Downloads-Triage-{version}-x86_64.flatpak"
   }
 }
