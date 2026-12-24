@@ -4,6 +4,11 @@
     "name": "Archive Scout",
     "asset": "Archive-Scout-{version}-x86_64.flatpak"
   },
+  "io.github.skyarse.BatteryLife": {
+    "project": "Battery-Life",
+    "name": "Battery Life",
+    "asset": "Battery-Life-{version}-x86_64.flatpak"
+  },
   "io.github.skyarse.Planlet": {
     "project": "Planlet",
     "name": "Planlet",
