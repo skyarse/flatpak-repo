@@ -27,6 +27,20 @@ class Releases(unittest.TestCase):
         with self.assertRaises(ValueError):
             catalog.resolve(self.app, self.release)
 
+    def test_missing_release_assets(self):
+        for asset in self.release["assets"]:
+            with self.subTest(asset=asset["name"]):
+                incomplete = [a for a in self.release["assets"] if a != asset]
+                with self.assertRaisesRegex(ValueError, "Missing release asset") as error:
+                    catalog.resolve(self.app, {**self.release, "assets": incomplete})
+                self.assertIn(asset["name"], str(error.exception))
+
+    def test_insecure_url_is_rejected_before_download(self):
+        with patch("catalog.urllib.request.urlopen") as fetch:
+            with self.assertRaisesRegex(ValueError, "HTTPS"):
+                catalog.download("http://example.org/bundle", 100)
+            fetch.assert_not_called()
+
     def test_mismatched_checksum(self):
         bad = ("0" * 64 + "  " + self.asset).encode()
         with patch("catalog.download", return_value=bad), self.assertRaises(ValueError):
