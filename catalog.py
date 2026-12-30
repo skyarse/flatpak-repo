@@ -45,6 +45,7 @@ def ref(app):
 
 
 def download(url, limit, digest=None):
+    require(url.startswith("https://"), "Only HTTPS URLs are allowed")
     headers = {"User-Agent": "Skyarse-Apps-Publisher"}
     token = os.environ.get("GH_TOKEN", "")
     if token and url.startswith("https://api.github.com/"):
@@ -68,6 +69,7 @@ def resolve(app, release):
     assets = {asset["name"]: asset for asset in release["assets"]}
     result = {"tag": tag}
     for asset, field in [(name, "bundle"), ("SHA256SUMS", "checksums")]:
+        require(asset in assets, f"Missing release asset {asset} for {app}")
         expected = f"https://github.com/skyarse/{config['project']}/releases/download/{tag}/{asset}"
         require(assets[asset]["browser_download_url"] == expected, "Unexpected download URL")
         digest = assets[asset]["digest"]
